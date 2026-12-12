@@ -3,7 +3,7 @@ package com.agroflow.irrigation.platform.u202416272.irrigation.application.inter
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetAllWaterStationsQuery;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetWaterStationByIdQuery;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.CourseQueryService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.WaterStationQueryService;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.exceptions.CourseNotFoundException;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
@@ -17,10 +17,10 @@ import java.util.Optional;
  * Application service that resolves course read queries.
  */
 @Service
-public class CourseQueryServiceImpl implements CourseQueryService {
+public class WaterStationQueryServiceImpl implements WaterStationQueryService {
     private final WaterStationRepository waterStationRepository;
 
-    public CourseQueryServiceImpl(WaterStationRepository courseRepository) {
+    public WaterStationQueryServiceImpl(WaterStationRepository courseRepository) {
         this.waterStationRepository = courseRepository;
     }
 
