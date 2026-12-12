@@ -3,5 +3,5 @@ package com.agroflow.irrigation.platform.u202416272.irrigation.application.queri
 /**
  * Query to get all courses.
  */
-public record GetAllCoursesQuery() {
+public record GetAllWaterStationsQuery() {
 }

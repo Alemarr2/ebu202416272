@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices;
 
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetAllCoursesQuery;
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetCourseByIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetAllWaterStationsQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetWaterStationByIdQuery;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
@@ -18,18 +18,18 @@ public interface CourseQueryService {
      *
      * @param query course-id query
      * @return matching course, if found
-     * @see GetCourseByIdQuery
+     * @see GetWaterStationByIdQuery
      */
-    Optional<WaterStation> handle(GetCourseByIdQuery query);
+    Optional<WaterStation> handle(GetWaterStationByIdQuery query);
 
     /**
      * Handles retrieval of all courses.
      *
      * @param query query marker
      * @return list of courses
-     * @see GetAllCoursesQuery
+     * @see GetAllWaterStationsQuery
      */
-    List<WaterStation> handle(GetAllCoursesQuery query);
+    List<WaterStation> handle(GetAllWaterStationsQuery query);
 
     /**
      * Handles retrieval of a learning path item by course and tutorial ids.
