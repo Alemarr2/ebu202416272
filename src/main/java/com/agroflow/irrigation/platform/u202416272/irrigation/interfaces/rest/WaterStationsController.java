@@ -1,20 +1,10 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.interfaces.rest;
 
-import com.acme.center.platform.learning.application.commands.DeleteCourseCommand;
-import com.acme.center.platform.learning.application.commandservices.CourseCommandService;
-import com.acme.center.platform.learning.application.queries.GetAllCoursesQuery;
-import com.acme.center.platform.learning.application.queries.GetCourseByIdQuery;
-import com.acme.center.platform.learning.application.queryservices.CourseQueryService;
-import com.acme.center.platform.learning.interfaces.rest.resources.CourseResource;
-import com.acme.center.platform.learning.interfaces.rest.resources.CreateCourseResource;
-import com.acme.center.platform.learning.interfaces.rest.resources.UpdateCourseResource;
-import com.acme.center.platform.learning.interfaces.rest.transform.CourseResourceFromEntityAssembler;
-import com.acme.center.platform.learning.interfaces.rest.transform.CreateCourseCommandFromResourceAssembler;
-import com.acme.center.platform.learning.interfaces.rest.transform.UpdateCourseCommandFromResourceAssembler;
-import com.acme.center.platform.shared.application.result.ApplicationError;
-import com.acme.center.platform.shared.application.result.Result;
-import com.acme.center.platform.shared.interfaces.rest.resources.MessageResource;
-import com.acme.center.platform.shared.interfaces.rest.transform.ResponseEntityAssembler;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.WaterStationQueryService;
+import com.agroflow.irrigation.platform.u202416272.shared.application.result.ApplicationError;
+import com.agroflow.irrigation.platform.u202416272.shared.application.result.Result;
+import com.agroflow.irrigation.platform.u202416272.shared.interfaces.rest.resources.MessageResource;
+import com.agroflow.irrigation.platform.u202416272.shared.interfaces.rest.transform.ResponseEntityAssembler;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -34,56 +24,20 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
  * REST controller that exposes course resources and course administration endpoints.
  */
 @RestController
-@RequestMapping(value = "/api/v1/courses", produces = APPLICATION_JSON_VALUE)
-@Tag(name = "Courses", description = "Course management endpoints")
+@RequestMapping(value = "/api/v1/water-stations", produces = APPLICATION_JSON_VALUE)
+@Tag(name = "WaterStations", description = "Water Stations management endpoints")
 public class WaterStationsController {
-    private final CourseCommandService courseCommandService;
-    private final CourseQueryService courseQueryService;
-
+    private final WaterStationQueryService waterStationQueryService;
 
     /**
      * Constructor
-     *
-     * @param courseCommandService The {@link CourseCommandService} instance
-     * @param courseQueryService   The {@link CourseQueryService} instance
+     *instance
+     * @param waterStationQueryService   The {@link waterStationQueryService} instance
      */
-    public WaterStationsController(CourseCommandService courseCommandService, CourseQueryService courseQueryService) {
-        this.courseCommandService = courseCommandService;
-        this.courseQueryService = courseQueryService;
+    public WaterStationsController(WaterStationQueryService waterStationQueryService) {
+        this.waterStationQueryService = waterStationQueryService;
     }
 
-    /**
-     * Create a new course
-     *
-     * @param resource The {@link CreateCourseResource} instance
-     * @return The {@link CourseResource} resource for the created course
-     */
-    @PostMapping
-    @Operation(summary = "Create a new course", description = "Creates a new course with title and description. Requires instructor or admin role.")
-    @ApiResponses(value = {
-            @ApiResponse(
-                responseCode = "201",
-                description = "Course created successfully",
-                content = @Content(schema = @Schema(implementation = CourseResource.class))
-            ),
-            @ApiResponse(responseCode = "400", description = "Invalid input data"),
-            @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required"),
-            @ApiResponse(responseCode = "403", description = "Forbidden - Insufficient permissions")
-    })
-    public ResponseEntity<?> createCourse(@RequestBody CreateCourseResource resource) {
-        var createCourseCommand = CreateCourseCommandFromResourceAssembler.toCommandFromResource(resource);
-        var result = courseCommandService.handle(createCourseCommand)
-                .flatMap(courseId -> courseQueryService.handle(new GetCourseByIdQuery(courseId))
-                        .<Result<com.acme.center.platform.learning.domain.model.aggregates.Course, ApplicationError>>
-                                map(Result::success)
-                        .orElseGet(() -> Result.failure(ApplicationError.notFound("Course", courseId.toString()))));
-
-        return ResponseEntityAssembler.toResponseEntityFromResult(
-                result,
-                CourseResourceFromEntityAssembler::toResourceFromEntity,
-                HttpStatus.CREATED
-        );
-    }
 
     /**
      * Get course by id
@@ -136,70 +90,5 @@ public class WaterStationsController {
         return ResponseEntity.ok(courseResources);
     }
 
-    /**
-     * Update course
-     *
-     * @param courseId The course id
-     * @param resource The {@link UpdateCourseResource} instance
-     * @return The {@link CourseResource} resource for the updated course
-     */
-    @PutMapping("/{courseId}")
-    @Operation(summary = "Update course", description = "Updates an existing course's title and description. Requires instructor or admin role.")
-    @ApiResponses(value = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "Course updated successfully",
-                content = @Content(schema = @Schema(implementation = CourseResource.class))
-            ),
-            @ApiResponse(responseCode = "400", description = "Invalid input data"),
-            @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required"),
-            @ApiResponse(responseCode = "403", description = "Forbidden - Insufficient permissions"),
-            @ApiResponse(responseCode = "404", description = "Course not found")
-    })
-    public ResponseEntity<?> updateCourse(
-            @PathVariable
-            @Parameter(description = "Unique course identifier", example = "1", required = true)
-            Long courseId,
-            @RequestBody UpdateCourseResource resource
-    ) {
-        var updateCourseCommand = UpdateCourseCommandFromResourceAssembler.toCommandFromResource(courseId, resource);
-        var result = courseCommandService.handle(updateCourseCommand);
-        return ResponseEntityAssembler.toResponseEntityFromResult(
-                result,
-                CourseResourceFromEntityAssembler::toResourceFromEntity,
-                HttpStatus.OK
-        );
-    }
 
-    /**
-     * Delete course
-     *
-     * @param courseId The course id
-     * @return The message for the deleted course
-     */
-    @DeleteMapping("/{courseId}")
-    @Operation(summary = "Delete course", description = "Deletes a course. Requires instructor or admin role.")
-    @ApiResponses(value = {
-            @ApiResponse(
-                responseCode = "204",
-                description = "Course deleted successfully"
-            ),
-            @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required"),
-            @ApiResponse(responseCode = "403", description = "Forbidden - Insufficient permissions"),
-            @ApiResponse(responseCode = "404", description = "Course not found")
-    })
-    public ResponseEntity<?> deleteCourse(
-            @PathVariable
-            @Parameter(description = "Unique course identifier", example = "1", required = true)
-            Long courseId
-    ) {
-        var deleteCourseCommand = new DeleteCourseCommand(courseId);
-        var result = courseCommandService.handle(deleteCourseCommand)
-                .map(_ -> new MessageResource("Course with given id successfully deleted"));
-        return ResponseEntityAssembler.toResponseEntityFromResult(
-                result,
-                message -> message,
-                HttpStatus.OK
-        );
-    }
 }
