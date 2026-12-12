@@ -34,6 +34,7 @@ public class SupplyOrder extends AbstractDomainAggregateRoot<SupplyOrder> {
         this.requestedAt = requestedAt;
     }
 
+
     public Long getId() {
         return id;
     }
