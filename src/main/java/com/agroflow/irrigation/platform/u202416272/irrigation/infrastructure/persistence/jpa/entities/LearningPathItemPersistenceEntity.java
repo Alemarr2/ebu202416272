@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities;
 
-import com.acme.center.platform.learning.domain.model.valueobjects.TutorialId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.TutorialId;
 import com.acme.center.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

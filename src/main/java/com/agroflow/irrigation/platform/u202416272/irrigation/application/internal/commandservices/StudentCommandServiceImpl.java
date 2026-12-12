@@ -1,14 +1,14 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.commandservices;
 
-import com.acme.center.platform.learning.application.commands.CreateStudentByProfileIdCommand;
-import com.acme.center.platform.learning.application.commands.CreateStudentCommand;
-import com.acme.center.platform.learning.application.commands.UpdateStudentMetricsOnTutorialCompletedCommand;
-import com.acme.center.platform.learning.application.commandservices.StudentCommandService;
-import com.acme.center.platform.learning.application.internal.outboundservices.acl.ExternalProfileService;
-import com.acme.center.platform.learning.domain.model.aggregates.Student;
-import com.acme.center.platform.learning.domain.model.valueobjects.AcmeStudentRecordId;
-import com.acme.center.platform.learning.domain.model.valueobjects.ProfileId;
-import com.acme.center.platform.learning.domain.repositories.StudentRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateStudentByProfileIdCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateStudentCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateStudentMetricsOnTutorialCompletedCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.StudentCommandService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.outboundservices.acl.ExternalProfileService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Student;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.AcmeStudentRecordId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.ProfileId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.StudentRepository;
 import com.acme.center.platform.shared.application.result.ApplicationError;
 import com.acme.center.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;

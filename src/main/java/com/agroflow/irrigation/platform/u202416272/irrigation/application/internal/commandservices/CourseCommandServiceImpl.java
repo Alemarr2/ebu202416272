@@ -1,12 +1,12 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.commandservices;
 
-import com.acme.center.platform.learning.application.commands.AddTutorialToCourseLearningPathCommand;
-import com.acme.center.platform.learning.application.commands.CreateCourseCommand;
-import com.acme.center.platform.learning.application.commands.DeleteCourseCommand;
-import com.acme.center.platform.learning.application.commands.UpdateCourseCommand;
-import com.acme.center.platform.learning.application.commandservices.CourseCommandService;
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.AddTutorialToCourseLearningPathCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.DeleteCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.CourseCommandService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
 import com.acme.center.platform.shared.application.result.ApplicationError;
 import com.acme.center.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;
@@ -26,7 +26,7 @@ public class CourseCommandServiceImpl implements CourseCommandService {
     public Result<Long, ApplicationError> handle(CreateCourseCommand command) {
         if (courseRepository.existsByTitle(command.title()))
             return Result.failure(ApplicationError.conflict("Course", "Title '%s' already exists".formatted(command.title())));
-        var course = new Course(command.title(), command.description());
+        var course = new WaterStation(command.title(), command.description());
         try {
             course = courseRepository.save(course);
         } catch (Exception e) {
@@ -36,7 +36,7 @@ public class CourseCommandServiceImpl implements CourseCommandService {
     }
 
     @Override
-    public Result<Course, ApplicationError> handle(UpdateCourseCommand command) {
+    public Result<WaterStation, ApplicationError> handle(UpdateCourseCommand command) {
         if (courseRepository.existsByTitleAndIdIsNot(command.title(), command.courseId()))
             return Result.failure(ApplicationError.conflict("Course", "Title '%s' already exists".formatted(command.title())));
         var result = courseRepository.findById(command.courseId());

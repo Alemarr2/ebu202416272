@@ -1,9 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.model.entities.LearningPathItem;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.CoursePersistenceEntity;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.LearningPathItemPersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.CoursePersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.LearningPathItemPersistenceEntity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,11 +17,11 @@ public final class CoursePersistenceAssembler {
     private CoursePersistenceAssembler() {
     }
 
-    public static Course toDomainFromPersistence(CoursePersistenceEntity entity) {
+    public static WaterStation toDomainFromPersistence(CoursePersistenceEntity entity) {
         if (entity == null) return null;
 
-        var learningPath = new com.acme.center.platform.learning.domain.model.valueobjects.LearningPath();
-        var course = Course.reconstitute(entity.getId(), entity.getTitle(), entity.getDescription(), learningPath);
+        var learningPath = new com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.LearningPath();
+        var course = WaterStation.reconstitute(entity.getId(), entity.getTitle(), entity.getDescription(), learningPath);
 
         if (entity.getLearningPathItems() != null) {
             var domainItemsById = new HashMap<Long, LearningPathItem>();
@@ -46,20 +46,20 @@ public final class CoursePersistenceAssembler {
         return course;
     }
 
-    public static CoursePersistenceEntity toPersistenceFromDomain(Course course) {
-        if (course == null) return null;
+    public static CoursePersistenceEntity toPersistenceFromDomain(WaterStation waterStation) {
+        if (waterStation == null) return null;
 
         var entity = new CoursePersistenceEntity();
         // Only set ID if the course is being updated (has a non-null ID)
         // For new courses, leave ID null to allow JPA to generate it
-        if (course.getId() != null) {
-            entity.setId(course.getId());
+        if (waterStation.getId() != null) {
+            entity.setId(waterStation.getId());
         }
-        entity.setTitle(course.getTitle());
-        entity.setDescription(course.getDescription());
+        entity.setTitle(waterStation.getTitle());
+        entity.setDescription(waterStation.getDescription());
 
         var persistenceByDomain = new HashMap<LearningPathItem, LearningPathItemPersistenceEntity>();
-        for (var item : course.getLearningPath().getLearningPathItems()) {
+        for (var item : waterStation.getLearningPath().getLearningPathItems()) {
             var persistenceItem = new LearningPathItemPersistenceEntity();
             // Only set ID if the item is being updated (has a non-null ID)
             // For new items, leave ID null to allow JPA to generate it
@@ -70,13 +70,13 @@ public final class CoursePersistenceAssembler {
             persistenceItem.setTutorialId(item.getTutorialId());
             persistenceByDomain.put(item, persistenceItem);
         }
-        for (var item : course.getLearningPath().getLearningPathItems()) {
+        for (var item : waterStation.getLearningPath().getLearningPathItems()) {
             var current = persistenceByDomain.get(item);
             current.setNextItem(item.getNextItem() == null ? null : persistenceByDomain.get(item.getNextItem()));
         }
 
         List<LearningPathItemPersistenceEntity> orderedPersistenceItems = new ArrayList<>();
-        for (var item : course.getLearningPath().getLearningPathItems()) {
+        for (var item : waterStation.getLearningPath().getLearningPathItems()) {
             orderedPersistenceItems.add(persistenceByDomain.get(item));
         }
         entity.setLearningPathItems(orderedPersistenceItems);

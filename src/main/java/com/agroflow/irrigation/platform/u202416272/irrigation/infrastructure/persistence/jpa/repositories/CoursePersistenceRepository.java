@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories;
 
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.CoursePersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.CoursePersistenceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

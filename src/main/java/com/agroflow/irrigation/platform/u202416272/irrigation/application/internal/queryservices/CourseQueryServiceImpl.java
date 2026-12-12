@@ -1,13 +1,13 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.queryservices;
 
-import com.acme.center.platform.learning.application.queries.GetAllCoursesQuery;
-import com.acme.center.platform.learning.application.queries.GetCourseByIdQuery;
-import com.acme.center.platform.learning.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
-import com.acme.center.platform.learning.application.queryservices.CourseQueryService;
-import com.acme.center.platform.learning.domain.exceptions.CourseNotFoundException;
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.model.entities.LearningPathItem;
-import com.acme.center.platform.learning.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetAllCoursesQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetCourseByIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.CourseQueryService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.exceptions.CourseNotFoundException;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,12 +25,12 @@ public class CourseQueryServiceImpl implements CourseQueryService {
     }
 
     @Override
-    public Optional<Course> handle(GetCourseByIdQuery query) {
+    public Optional<WaterStation> handle(GetCourseByIdQuery query) {
         return courseRepository.findById(query.courseId());
     }
 
     @Override
-    public List<Course> handle(GetAllCoursesQuery query) {
+    public List<WaterStation> handle(GetAllCoursesQuery query) {
         return courseRepository.findAll();
     }
 

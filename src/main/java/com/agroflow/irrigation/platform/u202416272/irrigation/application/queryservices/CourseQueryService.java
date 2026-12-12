@@ -1,10 +1,10 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices;
 
-import com.acme.center.platform.learning.application.queries.GetAllCoursesQuery;
-import com.acme.center.platform.learning.application.queries.GetCourseByIdQuery;
-import com.acme.center.platform.learning.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.model.entities.LearningPathItem;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetAllCoursesQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetCourseByIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetLearningPathItemByCourseIdAndTutorialIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +20,7 @@ public interface CourseQueryService {
      * @return matching course, if found
      * @see GetCourseByIdQuery
      */
-    Optional<Course> handle(GetCourseByIdQuery query);
+    Optional<WaterStation> handle(GetCourseByIdQuery query);
 
     /**
      * Handles retrieval of all courses.
@@ -29,7 +29,7 @@ public interface CourseQueryService {
      * @return list of courses
      * @see GetAllCoursesQuery
      */
-    List<Course> handle(GetAllCoursesQuery query);
+    List<WaterStation> handle(GetAllCoursesQuery query);
 
     /**
      * Handles retrieval of a learning path item by course and tutorial ids.

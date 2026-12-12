@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queries;
 
-import com.acme.center.platform.learning.domain.model.valueobjects.ProfileId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.ProfileId;
 
 /**
  * Query to get student by profile id

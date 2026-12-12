@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.interfaces.rest.transform;
 
-import com.acme.center.platform.learning.application.commands.CreateStudentCommand;
-import com.acme.center.platform.learning.interfaces.rest.resources.CreateStudentResource;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateStudentCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.interfaces.rest.resources.CreateStudentResource;
 
 /**
  * Assembler to convert a CreateStudentResource to a CreateStudentCommand.

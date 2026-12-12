@@ -1,9 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.adapters;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.repositories.CourseRepository;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.assemblers.CoursePersistenceAssembler;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.repositories.CoursePersistenceRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.CoursePersistenceAssembler;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories.CoursePersistenceRepository;
 import com.acme.center.platform.shared.infrastructure.events.DomainEventPublisher;
 import org.springframework.stereotype.Repository;
 
@@ -27,25 +27,25 @@ public class CourseRepositoryImpl implements CourseRepository {
     }
 
     @Override
-    public Optional<Course> findById(Long id) {
+    public Optional<WaterStation> findById(Long id) {
         return coursePersistenceRepository.findById(id).map(CoursePersistenceAssembler::toDomainFromPersistence);
     }
 
     @Override
-    public List<Course> findAll() {
+    public List<WaterStation> findAll() {
         return coursePersistenceRepository.findAll().stream().map(CoursePersistenceAssembler::toDomainFromPersistence).toList();
     }
 
     @Override
-    public Optional<Course> findByTitle(String title) {
+    public Optional<WaterStation> findByTitle(String title) {
         return coursePersistenceRepository.findByTitle(title).map(CoursePersistenceAssembler::toDomainFromPersistence);
     }
 
     @Override
-    public Course save(Course course) {
-        var saved = coursePersistenceRepository.save(CoursePersistenceAssembler.toPersistenceFromDomain(course));
+    public WaterStation save(WaterStation waterStation) {
+        var saved = coursePersistenceRepository.save(CoursePersistenceAssembler.toPersistenceFromDomain(waterStation));
         var savedCourse = CoursePersistenceAssembler.toDomainFromPersistence(saved);
-        domainEventPublisher.publishAndClearEvents(course);
+        domainEventPublisher.publishAndClearEvents(waterStation);
         return savedCourse;
     }
 

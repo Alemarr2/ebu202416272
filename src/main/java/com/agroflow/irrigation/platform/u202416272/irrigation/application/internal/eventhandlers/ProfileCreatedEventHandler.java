@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.eventhandlers;
 
-import com.acme.center.platform.learning.application.commands.CreateStudentByProfileIdCommand;
-import com.acme.center.platform.learning.application.commandservices.StudentCommandService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateStudentByProfileIdCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.StudentCommandService;
 import com.acme.center.platform.profiles.interfaces.events.ProfileCreatedIntegrationEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;

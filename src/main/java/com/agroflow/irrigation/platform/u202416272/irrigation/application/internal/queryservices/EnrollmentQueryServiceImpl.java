@@ -1,9 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.queryservices;
 
-import com.acme.center.platform.learning.application.queries.*;
-import com.acme.center.platform.learning.application.queryservices.EnrollmentQueryService;
-import com.acme.center.platform.learning.domain.model.aggregates.Enrollment;
-import com.acme.center.platform.learning.domain.repositories.EnrollmentRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.*;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.EnrollmentQueryService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.EnrollmentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

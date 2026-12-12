@@ -1,8 +1,8 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Enrollment;
-import com.acme.center.platform.learning.domain.model.valueobjects.ProgressStatus;
-import com.acme.center.platform.learning.domain.model.valueobjects.TutorialId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.ProgressStatus;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.TutorialId;
 import lombok.Getter;
 import lombok.Setter;
 

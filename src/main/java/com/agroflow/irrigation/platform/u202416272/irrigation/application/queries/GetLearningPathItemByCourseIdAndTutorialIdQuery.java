@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queries;
 
-import com.acme.center.platform.learning.domain.model.valueobjects.TutorialId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.TutorialId;
 
 /**
  * Query to get a learning path item by course id and tutorial id.

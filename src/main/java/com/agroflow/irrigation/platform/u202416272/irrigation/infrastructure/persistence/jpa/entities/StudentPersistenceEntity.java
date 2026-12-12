@@ -1,10 +1,10 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities;
 
-import com.acme.center.platform.learning.domain.model.valueobjects.AcmeStudentRecordId;
-import com.acme.center.platform.learning.domain.model.valueobjects.ProfileId;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.converters.AcmeStudentRecordIdPersistenceConverter;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.converters.ProfileIdPersistenceConverter;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.embeddables.StudentPerformanceMetricSetEmbeddable;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.AcmeStudentRecordId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.ProfileId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.converters.AcmeStudentRecordIdPersistenceConverter;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.converters.ProfileIdPersistenceConverter;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.embeddables.StudentPerformanceMetricSetEmbeddable;
 import com.acme.center.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

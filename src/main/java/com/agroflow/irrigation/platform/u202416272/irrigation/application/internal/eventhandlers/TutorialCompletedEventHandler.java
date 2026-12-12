@@ -1,10 +1,10 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.eventhandlers;
 
-import com.acme.center.platform.learning.application.commands.UpdateStudentMetricsOnTutorialCompletedCommand;
-import com.acme.center.platform.learning.application.commandservices.StudentCommandService;
-import com.acme.center.platform.learning.application.queries.GetEnrollmentByIdQuery;
-import com.acme.center.platform.learning.application.queryservices.EnrollmentQueryService;
-import com.acme.center.platform.learning.domain.model.events.TutorialCompletedEvent;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateStudentMetricsOnTutorialCompletedCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.StudentCommandService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetEnrollmentByIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.EnrollmentQueryService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.events.SupplyOrderCreatedEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
@@ -38,10 +38,10 @@ public class TutorialCompletedEventHandler {
      *     {@link UpdateStudentMetricsOnTutorialCompletedCommand}.
      * </p>
      *
-     * @param event The {@link TutorialCompletedEvent} event
+     * @param event The {@link SupplyOrderCreatedEvent} event
      */
-    @EventListener(TutorialCompletedEvent.class)
-    public void on(TutorialCompletedEvent event) {
+    @EventListener(SupplyOrderCreatedEvent.class)
+    public void on(SupplyOrderCreatedEvent event) {
         var getEnrollmentByIdQuery = new GetEnrollmentByIdQuery(event.getEnrollmentId());
         var enrollment = enrollmentQueryService.handle(getEnrollmentByIdQuery);
         if (enrollment.isPresent()) {

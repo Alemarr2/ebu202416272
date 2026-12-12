@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 
 import java.util.List;
 import java.util.Optional;
@@ -9,13 +9,13 @@ import java.util.Optional;
  * Learning course repository port.
  */
 public interface CourseRepository {
-    Optional<Course> findById(Long id);
+    Optional<WaterStation> findById(Long id);
 
-    List<Course> findAll();
+    List<WaterStation> findAll();
 
-    Optional<Course> findByTitle(String title);
+    Optional<WaterStation> findByTitle(String title);
 
-    Course save(Course course);
+    WaterStation save(WaterStation waterStation);
 
     boolean existsById(Long id);
 

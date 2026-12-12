@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
-import com.acme.center.platform.learning.domain.model.valueobjects.TutorialId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.TutorialId;
 import lombok.Getter;
 
 /**
@@ -22,7 +22,7 @@ public class LearningPathItem {
     /**
      * The course this learning path item belongs to.
      */
-    private Course course;
+    private WaterStation waterStation;
 
     /**
      * The ID of the tutorial associated with this item.
@@ -36,12 +36,12 @@ public class LearningPathItem {
 
     /**
      * Constructor for LearningPathItem.
-     * @param course The course this item belongs to.
+     * @param waterStation The course this item belongs to.
      * @param tutorialId The tutorial ID.
      * @param nextItem The next item in the sequence.
      */
-    public LearningPathItem(Course course, TutorialId tutorialId, LearningPathItem nextItem) {
-        this.course = course;
+    public LearningPathItem(WaterStation waterStation, TutorialId tutorialId, LearningPathItem nextItem) {
+        this.waterStation = waterStation;
         this.tutorialId = tutorialId;
         this.nextItem = nextItem;
     }
@@ -50,13 +50,13 @@ public class LearningPathItem {
      * Reconstitutes an existing LearningPathItem from persistence.
      *
      * @param id The unique identifier.
-     * @param course The associated course.
+     * @param waterStation The associated course.
      * @param tutorialId The tutorial ID.
      * @param nextItem The next item in the sequence.
      * @return The reconstituted LearningPathItem.
      */
-    public static LearningPathItem reconstitute(Long id, Course course, TutorialId tutorialId, LearningPathItem nextItem) {
-        var item = new LearningPathItem(course, tutorialId, nextItem);
+    public static LearningPathItem reconstitute(Long id, WaterStation waterStation, TutorialId tutorialId, LearningPathItem nextItem) {
+        var item = new LearningPathItem(waterStation, tutorialId, nextItem);
         item.id = id;
         return item;
     }

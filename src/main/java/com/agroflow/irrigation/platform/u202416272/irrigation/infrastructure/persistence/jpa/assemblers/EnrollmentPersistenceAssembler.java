@@ -1,10 +1,10 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Enrollment;
-import com.acme.center.platform.learning.domain.model.entities.ProgressRecordItem;
-import com.acme.center.platform.learning.domain.model.valueobjects.ProgressRecord;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.EnrollmentPersistenceEntity;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.ProgressRecordItemPersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.ProgressRecordItem;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.ProgressRecord;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.EnrollmentPersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.ProgressRecordItemPersistenceEntity;
 
 import java.util.ArrayList;
 

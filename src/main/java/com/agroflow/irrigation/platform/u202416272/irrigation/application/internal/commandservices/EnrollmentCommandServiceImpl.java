@@ -1,12 +1,12 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.commandservices;
 
-import com.acme.center.platform.learning.application.commands.*;
-import com.acme.center.platform.learning.application.commandservices.EnrollmentCommandService;
-import com.acme.center.platform.learning.domain.model.aggregates.Enrollment;
-import com.acme.center.platform.learning.domain.model.valueobjects.CourseId;
-import com.acme.center.platform.learning.domain.repositories.CourseRepository;
-import com.acme.center.platform.learning.domain.repositories.EnrollmentRepository;
-import com.acme.center.platform.learning.domain.repositories.StudentRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.*;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.EnrollmentCommandService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.CourseId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.EnrollmentRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.StudentRepository;
 import com.acme.center.platform.shared.application.result.ApplicationError;
 import com.acme.center.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;

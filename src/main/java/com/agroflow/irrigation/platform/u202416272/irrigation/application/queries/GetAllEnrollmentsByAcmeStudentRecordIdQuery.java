@@ -1,6 +1,6 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queries;
 
-import com.acme.center.platform.learning.domain.model.valueobjects.AcmeStudentRecordId;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.AcmeStudentRecordId;
 
 /**
  * Query to get all enrollments by Acme student record id.

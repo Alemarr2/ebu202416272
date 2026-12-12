@@ -1,11 +1,11 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.queryservices;
 
-import com.acme.center.platform.learning.application.queries.ExistsByAcmeStudentRecordIdQuery;
-import com.acme.center.platform.learning.application.queries.GetStudentByAcmeStudentRecordIdQuery;
-import com.acme.center.platform.learning.application.queries.GetStudentByProfileIdQuery;
-import com.acme.center.platform.learning.application.queryservices.StudentQueryService;
-import com.acme.center.platform.learning.domain.model.aggregates.Student;
-import com.acme.center.platform.learning.domain.repositories.StudentRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.ExistsByAcmeStudentRecordIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetStudentByAcmeStudentRecordIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.GetStudentByProfileIdQuery;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices.StudentQueryService;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Student;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;

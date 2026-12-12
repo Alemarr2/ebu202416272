@@ -1,9 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers;
 
-import com.acme.center.platform.learning.domain.model.aggregates.Student;
-import com.acme.center.platform.learning.domain.model.valueobjects.StudentPerformanceMetricSet;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.embeddables.StudentPerformanceMetricSetEmbeddable;
-import com.acme.center.platform.learning.infrastructure.persistence.jpa.entities.StudentPersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Student;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.StudentPerformanceMetricSet;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.embeddables.StudentPerformanceMetricSetEmbeddable;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.StudentPersistenceEntity;
 
 /**
  * Static assembler between student domain and persistence representations.

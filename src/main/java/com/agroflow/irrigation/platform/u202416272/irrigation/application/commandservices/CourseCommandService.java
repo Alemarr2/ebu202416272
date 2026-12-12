@@ -1,15 +1,15 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices;
 
-import com.acme.center.platform.learning.application.commands.AddTutorialToCourseLearningPathCommand;
-import com.acme.center.platform.learning.application.commands.CreateCourseCommand;
-import com.acme.center.platform.learning.application.commands.DeleteCourseCommand;
-import com.acme.center.platform.learning.application.commands.UpdateCourseCommand;
-import com.acme.center.platform.learning.domain.model.aggregates.Course;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.AddTutorialToCourseLearningPathCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.DeleteCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.acme.center.platform.shared.application.result.ApplicationError;
 import com.acme.center.platform.shared.application.result.Result;
 
 /**
- * Application service contract for commands over the {@link Course} aggregate.
+ * Application service contract for commands over the {@link WaterStation} aggregate.
  */
 public interface CourseCommandService {
     /**
@@ -28,7 +28,7 @@ public interface CourseCommandService {
      * @return updated course aggregate or an application error
      * @see UpdateCourseCommand
      */
-    Result<Course, ApplicationError> handle(UpdateCourseCommand command);
+    Result<WaterStation, ApplicationError> handle(UpdateCourseCommand command);
 
     /**
      * Handles course deletion.

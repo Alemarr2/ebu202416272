@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.queryservices;
 
-import com.acme.center.platform.learning.application.queries.*;
-import com.acme.center.platform.learning.domain.model.aggregates.Enrollment;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.queries.*;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
 
 import java.util.List;
 import java.util.Optional;
