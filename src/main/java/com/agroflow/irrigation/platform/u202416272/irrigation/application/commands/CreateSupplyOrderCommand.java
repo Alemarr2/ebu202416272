@@ -6,13 +6,13 @@ package com.agroflow.irrigation.platform.u202416272.irrigation.application.comma
  * @param title The title of the course. Cannot be null or blank.
  * @param description The description of the course. Cannot be null or blank.
  */
-public record CreateCourseCommand(String title, String description) {
+public record CreateSupplyOrderCommand(String title, String description) {
     /**
      * Compact constructor for CreateCourseCommand.
      * Validates that title and description are not null or blank.
      * @throws IllegalArgumentException if the title or description is null or blank.
      */
-    public CreateCourseCommand {
+    public CreateSupplyOrderCommand {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("title cannot be null or blank");
         }

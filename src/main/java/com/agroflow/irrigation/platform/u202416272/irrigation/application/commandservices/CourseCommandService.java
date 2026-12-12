@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices;
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.AddTutorialToCourseLearningPathCommand;
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateSupplyOrderCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.DeleteCourseCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateCourseCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
@@ -17,9 +17,9 @@ public interface CourseCommandService {
      *
      * @param command command containing initial course data
      * @return created course identifier or an application error
-     * @see CreateCourseCommand
+     * @see CreateSupplyOrderCommand
      */
-    Result<Long, ApplicationError> handle(CreateCourseCommand command);
+    Result<Long, ApplicationError> handle(CreateSupplyOrderCommand command);
 
     /**
      * Handler for course update.

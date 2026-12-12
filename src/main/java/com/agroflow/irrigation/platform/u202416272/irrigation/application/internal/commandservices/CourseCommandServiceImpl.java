@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.commandservices;
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.AddTutorialToCourseLearningPathCommand;
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateCourseCommand;
+import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.CreateSupplyOrderCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.DeleteCourseCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateCourseCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.CourseCommandService;
@@ -23,7 +23,7 @@ public class CourseCommandServiceImpl implements CourseCommandService {
     }
 
     @Override
-    public Result<Long, ApplicationError> handle(CreateCourseCommand command) {
+    public Result<Long, ApplicationError> handle(CreateSupplyOrderCommand command) {
         if (courseRepository.existsByTitle(command.title()))
             return Result.failure(ApplicationError.conflict("Course", "Title '%s' already exists".formatted(command.title())));
         var course = new WaterStation(command.title(), command.description());
