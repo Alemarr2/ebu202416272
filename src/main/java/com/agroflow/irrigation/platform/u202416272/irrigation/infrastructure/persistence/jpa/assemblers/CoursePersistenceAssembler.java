@@ -2,7 +2,7 @@ package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.pe
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
-import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.CoursePersistenceEntity;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.WaterStationPersistenceEntity;
 import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.entities.LearningPathItemPersistenceEntity;
 
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ public final class CoursePersistenceAssembler {
     private CoursePersistenceAssembler() {
     }
 
-    public static WaterStation toDomainFromPersistence(CoursePersistenceEntity entity) {
+    public static WaterStation toDomainFromPersistence(WaterStationPersistenceEntity entity) {
         if (entity == null) return null;
 
         var learningPath = new com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.LearningPath();
@@ -46,10 +46,10 @@ public final class CoursePersistenceAssembler {
         return course;
     }
 
-    public static CoursePersistenceEntity toPersistenceFromDomain(WaterStation waterStation) {
+    public static WaterStationPersistenceEntity toPersistenceFromDomain(WaterStation waterStation) {
         if (waterStation == null) return null;
 
-        var entity = new CoursePersistenceEntity();
+        var entity = new WaterStationPersistenceEntity();
         // Only set ID if the course is being updated (has a non-null ID)
         // For new courses, leave ID null to allow JPA to generate it
         if (waterStation.getId() != null) {
