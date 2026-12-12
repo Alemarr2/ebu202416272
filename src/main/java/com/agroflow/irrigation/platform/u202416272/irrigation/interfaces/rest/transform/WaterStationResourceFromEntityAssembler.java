@@ -6,7 +6,7 @@ import com.agroflow.irrigation.platform.u202416272.irrigation.interfaces.rest.re
 /**
  * Assembler to convert a Course entity to a CourseResource.
  */
-public class CourseResourceFromEntityAssembler {
+public class WaterStationResourceFromEntityAssembler {
     /**
      * Converts a Course entity to a CourseResource.
      *
@@ -14,6 +14,6 @@ public class CourseResourceFromEntityAssembler {
      * @return The {@link WaterStationResource} resource that results from the conversion.
      */
     public static WaterStationResource toResourceFromEntity(WaterStation entity) {
-        return new WaterStationResource(entity.getId(), entity.getTitle(), entity.getDescription());
+        return new WaterStationResource(entity.getId(), entity.getStationCode(), entity.getAvailableVolume().amount());
     }
 }

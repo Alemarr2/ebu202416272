@@ -21,9 +21,9 @@ public class SupplyOrderCommandServiceImpl implements SupplyOrderCommandService 
 
     @Override
     public Result<Long, ApplicationError> handle(CreateSupplyOrderCommand command) {
-        if (supplyOrderRepository.existsById(command.stationId())
-            return Result.failure(ApplicationError.conflict("Course", "Title '%s' already exists".formatted(command.title())));
-        var supplyOrder = new SupplyOrder(command.title(), command.description());
+        if (supplyOrderRepository.existsById(command.stationId()))
+            return Result.failure(ApplicationError.conflict("Course", "Title '%s' already exists".formatted(command.farmCode())));
+        var supplyOrder = new SupplyOrder(command.stationId(),command.farmCode(),command.requestedVolume(),command.orderStatus(), command.requestedAt());
         try {
             supplyOrder = supplyOrderRepository.save(supplyOrder);
         } catch (Exception e) {
