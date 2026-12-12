@@ -1,11 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.adapters;
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.SupplyOrder;
-import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.SupplyOrderRepository;
-import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.CoursePersistenceAssembler;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.WaterStationPersistenceAssembler;
 import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories.SupplyOrderPersistenceRepository;
-import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories.WaterStationPersistenceRepository;
 import com.agroflow.irrigation.platform.u202416272.shared.infrastructure.events.DomainEventPublisher;
 import org.springframework.stereotype.Repository;
 
@@ -30,18 +28,18 @@ public class SupplyOrderRepositoryImpl implements SupplyOrderRepository {
 
     @Override
     public Optional<SupplyOrder> findById(Long id) {
-        return supplyOrderPersistenceRepository.findById(id).map(CoursePersistenceAssembler::toDomainFromPersistence);
+        return supplyOrderPersistenceRepository.findById(id).map(WaterStationPersistenceAssembler::toDomainFromPersistence);
     }
 
     @Override
     public List<SupplyOrder> findAll() {
-        return supplyOrderPersistenceRepository.findAll().stream().map(CoursePersistenceAssembler::toDomainFromPersistence).toList();
+        return supplyOrderPersistenceRepository.findAll().stream().map(WaterStationPersistenceAssembler::toDomainFromPersistence).toList();
     }
 
     @Override
     public SupplyOrder save(SupplyOrder supplyOrder) {
-        var saved = supplyOrderPersistenceRepository.save(CoursePersistenceAssembler.toPersistenceFromDomain(waterStation));
-        var savedSupplyOrder = CoursePersistenceAssembler.toDomainFromPersistence(saved);
+        var saved = supplyOrderPersistenceRepository.save(WaterStationPersistenceAssembler.toPersistenceFromDomain(supplyOrder));
+        var savedSupplyOrder = WaterStationPersistenceAssembler.toDomainFromPersistence(saved);
         //domainEventPublisher.publishAndClearEvents(waterStation);
         return savedSupplyOrder;
     }

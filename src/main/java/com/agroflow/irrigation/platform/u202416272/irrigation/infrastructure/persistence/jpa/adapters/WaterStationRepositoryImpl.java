@@ -2,7 +2,7 @@ package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.pe
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.WaterStationRepository;
-import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.CoursePersistenceAssembler;
+import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.WaterStationPersistenceAssembler;
 import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories.WaterStationPersistenceRepository;
 import com.agroflow.irrigation.platform.u202416272.shared.infrastructure.events.DomainEventPublisher;
 import org.springframework.stereotype.Repository;
@@ -28,18 +28,18 @@ public class WaterStationRepositoryImpl implements WaterStationRepository {
 
     @Override
     public Optional<WaterStation> findById(Long id) {
-        return waterStationPersistenceRepository.findById(id).map(CoursePersistenceAssembler::toDomainFromPersistence);
+        return waterStationPersistenceRepository.findById(id).map(WaterStationPersistenceAssembler::toDomainFromPersistence);
     }
 
     @Override
     public List<WaterStation> findAll() {
-        return waterStationPersistenceRepository.findAll().stream().map(CoursePersistenceAssembler::toDomainFromPersistence).toList();
+        return waterStationPersistenceRepository.findAll().stream().map(WaterStationPersistenceAssembler::toDomainFromPersistence).toList();
     }
 
     @Override
     public WaterStation save(WaterStation waterStation) {
-        var saved = waterStationPersistenceRepository.save(CoursePersistenceAssembler.toPersistenceFromDomain(waterStation));
-        var savedWaterStation = CoursePersistenceAssembler.toDomainFromPersistence(saved);
+        var saved = waterStationPersistenceRepository.save(WaterStationPersistenceAssembler.toPersistenceFromDomain(waterStation));
+        var savedWaterStation = WaterStationPersistenceAssembler.toDomainFromPersistence(saved);
         //domainEventPublisher.publishAndClearEvents(waterStation);
         return savedWaterStation;
     }
