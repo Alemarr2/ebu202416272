@@ -7,7 +7,7 @@ import com.agroflow.irrigation.platform.u202416272.irrigation.application.querys
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.exceptions.CourseNotFoundException;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.entities.LearningPathItem;
-import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.WaterStationRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,26 +18,26 @@ import java.util.Optional;
  */
 @Service
 public class CourseQueryServiceImpl implements CourseQueryService {
-    private final CourseRepository courseRepository;
+    private final WaterStationRepository waterStationRepository;
 
-    public CourseQueryServiceImpl(CourseRepository courseRepository) {
-        this.courseRepository = courseRepository;
+    public CourseQueryServiceImpl(WaterStationRepository courseRepository) {
+        this.waterStationRepository = courseRepository;
     }
 
     @Override
     public Optional<WaterStation> handle(GetCourseByIdQuery query) {
-        return courseRepository.findById(query.courseId());
+        return waterStationRepository.findById(query.courseId());
     }
 
     @Override
     public List<WaterStation> handle(GetAllCoursesQuery query) {
-        return courseRepository.findAll();
+        return waterStationRepository.findAll();
     }
 
     @Override
     public Optional<LearningPathItem> handle(GetLearningPathItemByCourseIdAndTutorialIdQuery query) {
-        if (!courseRepository.existsById(query.courseId())) throw new CourseNotFoundException(query.courseId());
-        return courseRepository.findById(query.courseId())
+        if (!waterStationRepository.existsById(query.courseId())) throw new CourseNotFoundException(query.courseId());
+        return waterStationRepository.findById(query.courseId())
                 .map(course -> course.getLearningPath().getLearningPathItemWithTutorialId(query.tutorialId()));
     }
 }

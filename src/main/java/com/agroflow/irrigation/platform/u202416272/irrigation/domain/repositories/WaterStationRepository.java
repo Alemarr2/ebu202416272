@@ -8,21 +8,14 @@ import java.util.Optional;
 /**
  * Learning course repository port.
  */
-public interface CourseRepository {
+public interface WaterStationRepository {
     Optional<WaterStation> findById(Long id);
 
     List<WaterStation> findAll();
-
-    Optional<WaterStation> findByTitle(String title);
 
     WaterStation save(WaterStation waterStation);
 
     boolean existsById(Long id);
 
-    boolean existsByTitle(String title);
-
-    boolean existsByTitleAndIdIsNot(String title, Long id);
-
-    void deleteById(Long id);
 }
 

@@ -1,10 +1,9 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.application.internal.commandservices;
 
-import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.*;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.EnrollmentCommandService;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.Enrollment;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.valueobjects.CourseId;
-import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.WaterStationRepository;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.EnrollmentRepository;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.StudentRepository;
 import com.acme.center.platform.shared.application.result.ApplicationError;
@@ -16,11 +15,11 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class EnrollmentCommandServiceImpl implements EnrollmentCommandService {
-    private final CourseRepository courseRepository;
+    private final WaterStationRepository courseRepository;
     private final StudentRepository studentRepository;
     private final EnrollmentRepository enrollmentRepository;
 
-    public EnrollmentCommandServiceImpl(CourseRepository courseRepository, StudentRepository studentRepository, EnrollmentRepository enrollmentRepository) {
+    public EnrollmentCommandServiceImpl(WaterStationRepository courseRepository, StudentRepository studentRepository, EnrollmentRepository enrollmentRepository) {
         this.courseRepository = courseRepository;
         this.studentRepository = studentRepository;
         this.enrollmentRepository = enrollmentRepository;

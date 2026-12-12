@@ -1,7 +1,7 @@
 package com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.adapters;
 
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
-import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.WaterStationRepository;
 import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.assemblers.CoursePersistenceAssembler;
 import com.agroflow.irrigation.platform.u202416272.irrigation.infrastructure.persistence.jpa.repositories.CoursePersistenceRepository;
 import com.acme.center.platform.shared.infrastructure.events.DomainEventPublisher;
@@ -14,7 +14,7 @@ import java.util.Optional;
  * Repository adapter that bridges the course domain repository port with Spring Data JPA.
  */
 @Repository
-public class CourseRepositoryImpl implements CourseRepository {
+public class CourseRepositoryImpl implements WaterStationRepository {
 
     private final CoursePersistenceRepository coursePersistenceRepository;
     private final DomainEventPublisher domainEventPublisher;

@@ -6,7 +6,7 @@ import com.agroflow.irrigation.platform.u202416272.irrigation.application.comman
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commands.UpdateCourseCommand;
 import com.agroflow.irrigation.platform.u202416272.irrigation.application.commandservices.CourseCommandService;
 import com.agroflow.irrigation.platform.u202416272.irrigation.domain.model.aggregates.WaterStation;
-import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.CourseRepository;
+import com.agroflow.irrigation.platform.u202416272.irrigation.domain.repositories.WaterStationRepository;
 import com.acme.center.platform.shared.application.result.ApplicationError;
 import com.acme.center.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;
@@ -16,10 +16,10 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class CourseCommandServiceImpl implements CourseCommandService {
-    private final CourseRepository courseRepository;
+    private final WaterStationRepository courseRepository;
 
-    public CourseCommandServiceImpl(CourseRepository courseRepository) {
-        this.courseRepository = courseRepository;
+    public CourseCommandServiceImpl(WaterStationRepository waterStationRepository) {
+        this.courseRepository = waterStationRepository;
     }
 
     @Override
